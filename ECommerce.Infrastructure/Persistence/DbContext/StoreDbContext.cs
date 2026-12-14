@@ -1,7 +1,7 @@
 ﻿using ECommerce.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace ECommerce.Infrastructure.Data.DbContext;
+namespace ECommerce.Infrastructure.Persistence.DbContext;
 
 public class StoreDbContext(DbContextOptions<StoreDbContext> options) : Microsoft.EntityFrameworkCore.DbContext(options)
 {

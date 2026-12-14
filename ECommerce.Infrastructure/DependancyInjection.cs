@@ -1,5 +1,7 @@
 ﻿
-using ECommerce.Infrastructure.Data.DbContext;
+using ECommerce.Infrastructure.Data.Seeding;
+using ECommerce.Infrastructure.Persistence.DbContext;
+using ECommerce.Infrastructure.Persistence.Seeding;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -18,6 +20,8 @@ public static class DependancyInjection
                 .EnableSensitiveDataLogging();
             }
             );
+        services.AddScoped<IDataSeeder, ProductBrandSeeder>();
+        services.AddScoped<IDataSeeder, ProductTypeSeeder>();
         return services;
     }
 }
