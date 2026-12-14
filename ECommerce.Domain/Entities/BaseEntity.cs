@@ -10,5 +10,13 @@ public abstract class BaseEntity
     public DateTimeOffset CraetedAt { get; protected set; }
     public DateTimeOffset? UpdatedAt { get; protected set; }
 
+    public bool IsDeleted { get; private set; }
+
+    public void MarkAsDeleted()
+    {
+        IsDeleted = true;
+        UpdatedAt = DateTimeOffset.UtcNow;
+    }
+
 
 }
