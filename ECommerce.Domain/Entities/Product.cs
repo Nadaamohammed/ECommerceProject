@@ -1,4 +1,6 @@
-﻿namespace ECommerce.Domain.Entities;
+﻿using ECommerce.Domain.Common;
+
+namespace ECommerce.Domain.Entities;
 
 public class Product : BaseEntity
 {
@@ -63,65 +65,71 @@ public class Product : BaseEntity
     }
 
     // Change Price
-    public void ChangePrice(decimal newPrice)
+    public Result ChangePrice(decimal newPrice)
     {
-        SetPrice(newPrice);
+        return SetPrice(newPrice);
     }
 
     // Change Brand
-    public void ChangeBrand(Guid newBrandId)
+    public Result ChangeBrand(Guid newBrandId)
     {
         if (newBrandId == Guid.Empty)
-            throw new ArgumentException("Invalid product brand.");
+            return Result.Failure(ProductErrors.BrandIdInvalid);
 
         ProductBrandId = newBrandId;
+        return Result.Success();
     }
 
     // Change Product Type
-    public void ChangeProductType(Guid newTypeId)
+    public Result ChangeProductType(Guid newTypeId)
     {
         if (newTypeId == Guid.Empty)
-            throw new ArgumentException("Invalid product type.");
+            return Result.Failure(ProductErrors.ProductTypeIdInvalid);
 
         ProductTypeId = newTypeId;
+        return Result.Success();
     }
 
     // Validation Methods
-    private void SetName(string name)
+    private Result SetName(string name)
     {
         if (string.IsNullOrWhiteSpace(name))
-            throw new ArgumentException("Product name is required.");
+            return Result.Failure(ProductErrors.NameRequired);
 
         if (name.Length > Product.MaxNameLength)
-            throw new ArgumentException($"Product name cannot exceed {Product.MaxNameLength} characters.");
+            return Result.Failure(ProductErrors.NameMaxLength);
 
         Name = name.Trim();
+        return Result.Success();
     }
 
-    private void SetDescription(string description)
+    private Result SetDescription(string description)
     {
         if (string.IsNullOrWhiteSpace(description))
-            throw new ArgumentException("Product description is required.");
+            return Result.Failure(ProductErrors.DescriptionRequired);
 
         if (description.Length > Product.MaxDescriptionLength)
-            throw new ArgumentException($"Description cannot exceed {Product.MaxDescriptionLength} characters.");
+            return Result.Failure(ProductErrors.DescriptionMaxLength);
 
         Description = description.Trim();
+        return Result.Success();
     }
 
-    private void SetPictureUrl(string pictureUrl)
+    private Result SetPictureUrl(string pictureUrl)
     {
         if (string.IsNullOrWhiteSpace(pictureUrl))
-            throw new ArgumentException("Product picture is required.");
+            return Result.Failure(ProductErrors.PictureUrlRequired  );
 
         PictureUrl = pictureUrl.Trim();
+        return Result.Success();
     }
 
-    private void SetPrice(decimal price)
+    private Result SetPrice(decimal price)
     {
         if (price <= 0)
-            throw new ArgumentException("Product price must be greater than zero.");
+            return Result.Failure(ProductErrors.PriceInvalid);
 
         Price = price;
+        return Result.Success();
     }
 }
